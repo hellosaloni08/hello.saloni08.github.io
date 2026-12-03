@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POLTERGEIST // Neon DJ Dance Party Tickets</title>
+  <style>
+    :root {
+      --bg-dark: #06030f;
+      --bg-card: rgba(16, 10, 34, 0.78);
+      --neon-pink: #ff2a85;
+      --neon-cyan: #00f0ff;
+      --neon-purple: #b026ff;
+      --neon-lime: #39ff14;
+      --neon-yellow: #ffe600;
+      --text-main: #f4f0ff;
+      --text-muted: #a699cc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Animated Neon Grid & Glow Background */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(0, 240, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 42, 133, 0.06) 1px, transparent 1px);
+      background-size: 44px 44px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.45;
+      z-index: 0;
+      pointer-events: none;
+      animation: floatOrb 10s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 380px;
+      height: 380px;
+      background: var(--neon-pink);
+      top: -80px;
+      left: -80px;
+    }
+
+    .orb-2 {
+      width: 420px;
+      height: 420px;
+      background: var(--neon-cyan);
+      bottom: -100px;
+      right: -100px;
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      width: 280px;
+      height: 280px;
+      background: var(--neon-purple);
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0.25;
+      animation-duration: 14s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, -30px) scale(1.12); }
+    }
+
+    /* Main Container */
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    /* Top Ticker */
+    .ticker-wrap {
+      overflow: hidden;
+      background: rgba(255, 42, 133, 0.12);
+      border: 1px solid rgba(255, 42, 133, 0.4);
+      border-radius: 999px;
+      padding: 8px 16px;
+      margin-bottom: 28px;
+      box-shadow: 0 0 18px rgba(255, 42, 133, 0.25);
+    }
+
+    .ticker {
+      display: flex;
+      gap: 36px;
+      white-space: nowrap;
+      animation: tickerScroll 18s linear infinite;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--neon-cyan);
+    }
+
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--neon-lime);
+      border: 1px solid var(--neon-lime);
+      background: rgba(57, 255, 20, 0.08);
+      box-shadow: 0 0 12px rgba(57, 255, 20, 0.3);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 900;
+      letter-spacing: 2px;
+      line-height: 1.05;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink), var(--neon-yellow));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 18px rgba(255, 42, 133, 0.45));
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin: 0 auto 22px;
+    }
+
+    /* Interactive Equalizer */
+    .equalizer {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 6px;
+      height: 44px;
+      margin: 0 auto 12px;
+      cursor: pointer;
+    }
+
+    .eq-bar {
+      width: 7px;
+      border-radius: 4px;
+      background: linear-gradient(to top, var(--neon-pink), var(--neon-cyan));
+      box-shadow: 0 0 10px var(--neon-cyan);
+      animation: eqBounce 0.8s ease-in-out infinite alternate;
+    }
+
+    .eq-bar:nth-child(odd) {
+      background: linear-gradient(to top, var(--neon-purple), var(--neon-lime));
+      box-shadow: 0 0 10px var(--neon-lime);
+    }
+
+    @keyframes eqBounce {
+      0% { height: 8px; }
+      100% { height: 40px; }
+    }
+
+    .eq-hint {
+      font-size: 0.78rem;
+      color: var(--neon-cyan);
+      opacity: 0.8;
+      letter-spacing: 1px;
+    }
+
+    /* Layout Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Neon Cards */
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(0, 240, 255, 0.28);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 0 30px rgba(0, 240, 255, 0.1), inset 0 0 20px rgba(176, 38, 255, 0.08);
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--neon-cyan);
+    }
+
+    /* DJ Lineup Pills */
+    .dj-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .dj-pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 42, 133, 0.35);
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      text-align: left;
+    }
+
+    .dj-pill:hover, .dj-pill.active {
+      background: rgba(255, 42, 133, 0.16);
+      border-color: var(--neon-pink);
+      box-shadow: 0 0 18px rgba(255, 42, 133, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .dj-name {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #fff;
+    }
+
+    .dj-genre {
+      font-size: 0.78rem;
+      color: var(--neon-cyan);
+      margin-top: 3px;
+    }
+
+    /* Vibe Selector */
+    .vibe-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .vibe-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .vibe-btn.active {
+      border-color: var(--neon-lime);
+      color: var(--neon-lime);
+      background: rgba(57, 255, 20, 0.12);
+      box-shadow: 0 0 14px rgba(57, 255, 20, 0.35);
+    }
+
+    /* Ticket Selector */
+    .ticket-box {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(176, 38, 255, 0.45);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .ticket-info h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .ticket-info p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .price-tag {
+      display: inline-block;
+      margin-top: 6px;
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: var(--neon-yellow);
+      text-shadow: 0 0 10px rgba(255, 230, 0, 0.45);
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .qty-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--neon-cyan);
+      background: rgba(0, 240, 255, 0.1);
+      color: var(--neon-cyan);
+      font-size: 1.3rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-btn:hover {
+      background: var(--neon-cyan);
+      color: #06030f;
+      box-shadow: 0 0 16px var(--neon-cyan);
+    }
+
+    .qty-val {
+      font-size: 1.35rem;
+      font-weight: 900;
+      min-width: 28px;
+      text-align: center;
+    }
+
+    /* Quick Preset Buttons */
+    .presets {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .preset-btn {
+      background: rgba(176, 38, 255, 0.12);
+      border: 1px solid rgba(176, 38, 255, 0.45);
+      color: #e4b8ff;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .preset-btn:hover {
+      background: var(--neon-purple);
+      color: #fff;
+      box-shadow: 0 0 14px var(--neon-purple);
+    }
+
+    /* Summary Card */
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+      font-size: 0.95rem;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0 20px;
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+
+    .total-amount {
+      color: var(--neon-lime);
+      text-shadow: 0 0 14px rgba(57, 255, 20, 0.5);
+    }
+
+    .pay-btn {
+      width: 100%;
+      padding: 16px 20px;
+      border: none;
+      border-radius: 14px;
+      font-size: 1.1rem;
+      font-weight: 900;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #06030f;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-lime));
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.45);
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .pay-btn:hover:not(:disabled) {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 0 34px rgba(57, 255, 20, 0.7);
+    }
+
+    .pay-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      filter: grayscale(0.7);
+    }
+
+    .perks {
+      margin-top: 16px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* =========================================================
+       REDIRECTED PAYMENT / PRANK PAGE (FULL NEON)
+       ========================================================= */
+    #duped-page {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: radial-gradient(circle at center, #1a042b 0%, #05020a 75%);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      overflow: hidden;
+    }
+
+    #duped-page.active {
+      display: flex;
+      animation: fadeInScale 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes fadeInScale {
+      0% { opacity: 0; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .duped-lasers {
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 42, 133, 0.06) 0px,
+          rgba(255, 42, 133, 0.06) 2px,
+          transparent 2px,
+          transparent 36px
+        ),
+        repeating-linear-gradient(
+          45deg,
+          rgba(0, 240, 255, 0.06) 0px,
+          rgba(0, 240, 255, 0.06) 2px,
+          transparent 2px,
+          transparent 36px
+        );
+      pointer-events: none;
+      animation: laserPulse 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes laserPulse {
+      0% { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+
+    .duped-box {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      padding: 44px 30px;
+      border-radius: 28px;
+      border: 2px solid var(--neon-pink);
+      background: rgba(10, 4, 22, 0.85);
+      box-shadow:
+        0 0 40px rgba(255, 42, 133, 0.45),
+        0 0 80px rgba(0, 240, 255, 0.25),
+        inset 0 0 30px rgba(255, 42, 133, 0.2);
+    }
+
+    .duped-emoji {
+      font-size: 3.5rem;
+      margin-bottom: 14px;
+      animation: bounceEmoji 1.2s ease-in-out infinite;
+    }
+
+    @keyframes bounceEmoji {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .duped-text {
+      font-size: clamp(2.1rem, 6vw, 4rem);
+      font-weight: 900;
+      text-transform: lowercase;
+      letter-spacing: 1px;
+      line-height: 1.15;
+      color: #fff;
+      text-shadow:
+        0 0 12px var(--neon-pink),
+        0 0 28px var(--neon-pink),
+        0 0 55px var(--neon-cyan);
+      margin-bottom: 18px;
+    }
+
+    .duped-sub {
+      font-size: 1.05rem;
+      color: var(--neon-cyan);
+      margin-bottom: 28px;
+    }
+
+    .back-btn {
+      padding: 12px 26px;
+      border-radius: 999px;
+      border: 1px solid var(--neon-lime);
+      background: rgba(57, 255, 20, 0.12);
+      color: var(--neon-lime);
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 0 16px rgba(57, 255, 20, 0.3);
+      transition: 0.2s;
+    }
+
+    .back-btn:hover {
+      background: var(--neon-lime);
+      color: #06030f;
+      box-shadow: 0 0 26px var(--neon-lime);
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <!-- MAIN BOOKING PAGE -->
+  <main class="container" id="booking-page">
+    <div class="ticker-wrap">
+      <div class="ticker">
+        <span>👻 POLTERGEIST 👻</span>
+        <span>📅 25 FEB • 6:30 PM</span>
+        <span>📍 DOME GROUND</span>
+        <span>🎧 LIVE DJS ALL NIGHT</span>
+        <span>🎟️ FLAT ₹100 PER PERSON</span>
+        <span>🌈 FREE NEON GLOW STICKS &amp; GLOWING SPRAY PAINT</span>
+        <span>👻 POLTERGEIST 👻</span>
+        <span>📅 25 FEB • 6:30 PM</span>
+        <span>📍 DOME GROUND</span>
+        <span>🎧 LIVE DJS ALL NIGHT</span>
+        <span>🎟️ FLAT ₹100 PER PERSON</span>
+        <span>🌈 FREE NEON GLOW STICKS &amp; GLOWING SPRAY PAINT</span>
+      </div>
+    </div>
+
+    <header class="hero">
+      <div class="badge">25 Feb • 6:30 PM • Dome Ground</div>
+      <h1>POLTERGEIST</h1>
+      <p class="subtitle">
+        Bass drops, UV lasers, and electric vibes. Grab your squad and lock in your passes at just <strong>₹100 per person</strong>.
+      </p>
+
+      <div class="equalizer" id="equalizer" title="Click to boost the beat!"></div>
+      <div class="eq-hint" id="eq-hint">👆 Click the equalizer to boost the vibe</div>
+    </header>
+
+    <section class="grid">
+      <!-- Left: Ticket Selector -->
+      <div class="card">
+        <div class="card-title">🎟️ Select Number of Tickets</div>
+        <div class="ticket-box">
+          <div class="ticket-info">
+            <h3>General Neon Pass</h3>
+            <p>Full dancefloor access + free neon glow sticks & glowing spray paint for everyone!</p>
+            <span class="price-tag">₹100 / person</span>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" id="dec-btn" aria-label="Decrease tickets">−</button>
+            <span class="qty-val" id="qty-val">2</span>
+            <button class="qty-btn" id="inc-btn" aria-label="Increase tickets">+</button>
+          </div>
+        </div>
+
+        <div class="presets">
+          <button class="preset-btn" data-qty="1">Solo (1)</button>
+          <button class="preset-btn" data-qty="2">Duo (2)</button>
+          <button class="preset-btn" data-qty="4">Squad (4)</button>
+          <button class="preset-btn" data-qty="6">Party Pack (6)</button>
+        </div>
+      </div>
+
+      <!-- Right: Order Summary & Payment -->
+      <div class="card">
+        <div class="card-title">⚡ Booking Summary</div>
+        <div class="summary-row">
+          <span>Event</span>
+          <strong>POLTERGEIST — Neon DJ Night</strong>
+        </div>
+        <div class="summary-row">
+          <span>Date &amp; Time</span>
+          <strong>25 Feb • 6:30 PM</strong>
+        </div>
+        <div class="summary-row">
+          <span>Venue</span>
+          <strong>Dome Ground</strong>
+        </div>
+        <div class="summary-row">
+          <span>Included for Everyone</span>
+          <strong>Neon Glow Sticks &amp; Glowing Spray Paint</strong>
+        </div>
+        <div class="summary-row">
+          <span>Tickets</span>
+          <strong id="summary-qty">2 × ₹100</strong>
+        </div>
+        <div class="summary-row">
+          <span>Booking Fee</span>
+          <strong style="color: var(--neon-lime);">₹0 (FREE)</strong>
+        </div>
+
+        <div class="summary-total">
+          <span>Total Payable</span>
+          <span class="total-amount" id="summary-total">₹200</span>
+        </div>
+
+        <button class="pay-btn" id="pay-btn">Proceed to Pay ₹200</button>
+
+        <div class="perks">
+          ✅ Instant digital pass<br />
+          ✅ 100% UV-reactive dancefloor<br />
+          ✅ 25 Feb • 6:30 PM • Dome Ground<br />
+          🔒 Fake-safe checkout (click to see!)
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- REDIRECTED FULL NEON PRANK PAGE -->
+  <section id="duped-page" aria-live="polite">
+    <div class="duped-lasers"></div>
+    <div class="duped-box">
+      <div class="duped-emoji">🕺⚡😂</div>
+      <div class="duped-text">damn, you nearly got duped</div>
+      <p class="duped-sub" id="duped-sub">
+        You almost paid for POLTERGEIST at Dome Ground — a fictional neon rave!
+      </p>
+      <button class="back-btn" id="back-btn">← Back to Party Page</button>
+    </div>
+  </section>
+
+  <script>
+    const TICKET_PRICE = 100;
+    let qty = 2;
+
+    const qtyVal = document.getElementById('qty-val');
+    const summaryQty = document.getElementById('summary-qty');
+    const summaryTotal = document.getElementById('summary-total');
+    const payBtn = document.getElementById('pay-btn');
+    const bookingPage = document.getElementById('booking-page');
+    const dupedPage = document.getElementById('duped-page');
+    const dupedSub = document.getElementById('duped-sub');
+    const backBtn = document.getElementById('back-btn');
+
+    // Build interactive equalizer bars
+    const eq = document.getElementById('equalizer');
+    const eqHint = document.getElementById('eq-hint');
+    let boosted = false;
+    for (let i = 0; i < 18; i++) {
+      const bar = document.createElement('div');
+      bar.className = 'eq-bar';
+      bar.style.animationDuration = (0.4 + Math.random() * 0.7).toFixed(2) + 's';
+      bar.style.animationDelay = (Math.random() * 0.5).toFixed(2) + 's';
+      eq.appendChild(bar);
+    }
+
+    eq.addEventListener('click', () => {
+      boosted = !boosted;
+      const bars = eq.querySelectorAll('.eq-bar');
+      bars.forEach(bar => {
+        bar.style.animationDuration = boosted
+          ? (0.18 + Math.random() * 0.25).toFixed(2) + 's'
+          : (0.4 + Math.random() * 0.7).toFixed(2) + 's';
+      });
+      eqHint.textContent = boosted ? '🔥 BASS BOOSTED! Click to chill' : '👆 Click the equalizer to boost the vibe';
+    });
+
+    function updateSummary() {
+      const total = qty * TICKET_PRICE;
+      qtyVal.textContent = qty;
+      summaryQty.textContent = `${qty} × ₹${TICKET_PRICE}`;
+      summaryTotal.textContent = `₹${total}`;
+      payBtn.textContent = qty > 0 ? `Proceed to Pay ₹${total}` : 'Select at least 1 ticket';
+      payBtn.disabled = qty <= 0;
+    }
+
+    document.getElementById('inc-btn').addEventListener('click', () => {
+      if (qty < 20) {
+        qty++;
+        updateSummary();
+      }
+    });
+
+    document.getElementById('dec-btn').addEventListener('click', () => {
+      if (qty > 0) {
+        qty--;
+        updateSummary();
+      }
+    });
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        qty = parseInt(btn.dataset.qty, 10);
+        updateSummary();
+      });
+    });
+
+    document.querySelectorAll('.dj-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.dj-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        selectedDJ = pill.dataset.dj;
+        updateSummary();
+      });
+    });
+
+    document.querySelectorAll('.vibe-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.vibe-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedVibe = btn.dataset.vibe;
+        updateSummary();
+      });
+    });
+
+    // Redirect to the full neon "damn, you nearly got duped" page
+    payBtn.addEventListener('click', () => {
+      if (qty <= 0) return;
+      const total = qty * TICKET_PRICE;
+      dupedSub.textContent = `You almost paid ₹${total} for ${qty} ticket${qty > 1 ? 's' : ''} to POLTERGEIST at Dome Ground — a for now fictional neon rave!`;
+      bookingPage.style.display = 'none';
+      dupedPage.classList.add('active');
+    });
+    backBtn.addEventListener('click', () => {
+      dupedPage.classList.remove('active');
+      bookingPage.style.display = 'block';
+    });
+
+    updateSummary();
+  </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a64315d8c80d41d4',t:'MTc5NjMwNjI5Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a64315d8c80d41d4',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
